@@ -248,7 +248,7 @@ ol.refs li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px
 .nav a::after { height: 2px; background: var(--ink); }
 .site-header .brand-row { padding-block: 26px 12px; }
 
-/* ---------- light header with the jet balloon mark; ink menu band and ink footer (logos/balloon/final/jet-soft) ---------- */
+/* ---------- light header with the jet balloon mark; ink menu band and ink footer (logos/balloon/final/jet-soft-b) ---------- */
 .site-header .brand-row { padding-block: 24px 20px; }
 .navbar { background: var(--ink); border-bottom: 0; }
 .nav { gap: 0 34px; }

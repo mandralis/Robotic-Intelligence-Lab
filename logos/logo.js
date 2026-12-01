@@ -18,7 +18,7 @@
  */
 (function () {
   "use strict";
-  var LOGO = "balloon/final/jet-soft-r/ril-mark-header-on-page.png";
+  var LOGO = "balloon/final/jet-soft-b/ril-mark-header-on-page.png";
 
   // brands:start  (read by brand.py; keep it valid JSON)
   var BRANDS = {
