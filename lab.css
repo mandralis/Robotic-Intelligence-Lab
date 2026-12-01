@@ -248,6 +248,62 @@ ol.refs li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px
 .nav a::after { height: 2px; background: var(--ink); }
 .site-header .brand-row { padding-block: 26px 12px; }
 
+/* ---------- light header with the jet balloon mark; ink menu band and ink footer (logos/balloon/final/jet-soft) ---------- */
+.site-header .brand-row { padding-block: 24px 20px; }
+.navbar { background: var(--ink); border-bottom: 0; }
+.nav { gap: 0 34px; }
+.nav a { padding: 14px 0 13px; color: #bdb9b1; }
+.nav a:hover, .nav a[aria-current="page"] { color: #fff; }
+.nav a::after { height: 3px; background: #d9845c; }   /* the rust, lifted so it reads on ink */
+
+.site-footer { background: var(--ink); border-top: 0; color: #bdb9b1; }
+.site-footer .lab { color: #fff; }
+.site-footer h4 { color: #d9845c; }
+.site-footer a { color: #f1ede6; }
+.site-footer a:hover { color: #fff; }
+.site-footer .foot-lockup { display: flex; align-items: center; gap: 14px; }
+.site-footer .foot-mark { display: block; height: 44px; width: auto; flex: none; }
+.site-footer .uni-logo img { mix-blend-mode: normal; }  /* media/cambridge-logo-reversed.png: white wordmark for the ink footer */
+
+@media (max-width: 760px) {
+  .site-header .brand-row { padding-block: 16px 12px; }
+  .nav { gap: 0 20px; }
+  .nav a { padding: 11px 0 10px; }
+}
+
+/* ---------- menu-band variants: shorter than the page (try with ?nav=column | pill | bleed | tab) ---------- */
+/* column: a rounded ink bar exactly as wide as the text column */
+html.nav-column .navbar { background: transparent; }
+html.nav-column .nav.inner { width: calc(100% - 48px); max-width: var(--col); padding-inline: 26px; background: var(--ink); border-radius: 12px; }
+html.nav-column main { padding-top: 48px; }
+
+/* pill: a capsule just around the links, under the logo; the current page gets a copper dot, like the i */
+html.nav-pill .navbar { background: transparent; max-width: calc(var(--col) + 80px); margin-inline: auto; padding-inline: 40px; }
+html.nav-pill .nav.inner { width: fit-content; max-width: 100%; margin: 0; padding: 0 30px; gap: 0 30px; background: var(--ink); border-radius: 26px; }
+html.nav-pill .nav a { padding: 13px 0 15px; }
+html.nav-pill .nav a::after { left: 50%; right: auto; bottom: 5px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; transform: scale(0); }
+html.nav-pill .nav a:hover::after { transform: scale(.7); }
+html.nav-pill .nav a[aria-current="page"]::after { transform: scale(1); }
+html.nav-pill main { padding-top: 48px; }
+
+/* bleed: the band runs in from the left edge of the window and stops, rounded, at the right edge of the text column */
+html.nav-bleed .navbar { position: relative; background: transparent; }
+html.nav-bleed .navbar::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; right: max(24px, calc((100% - var(--col)) / 2)); background: var(--ink); border-radius: 0 12px 12px 0; }
+html.nav-bleed .nav { position: relative; }
+
+/* tab: the band runs in from the left edge and stops just after the last link, like a tab pulled from the side */
+html.nav-tab .navbar { background: transparent; max-width: calc(var(--col) + 80px); margin-inline: auto; padding-inline: 40px; }
+html.nav-tab .nav.inner { position: relative; width: fit-content; max-width: 100%; margin: 0; padding: 0 34px 0 0; background: var(--ink); border-radius: 0 26px 26px 0; }
+html.nav-tab .nav.inner::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 100vw; background: var(--ink); }
+html.nav-tab .nav a { padding: 14px 0 13px; }
+
+@media (max-width: 760px) {
+  html.nav-pill .navbar, html.nav-tab .navbar { padding-inline: 24px; }
+  html.nav-column .nav.inner { width: calc(100% - 32px); padding-inline: 18px; gap: 0 18px; border-radius: 10px; }
+  html.nav-pill .nav.inner { padding: 0 20px; gap: 0 20px; border-radius: 20px; }
+  html.nav-tab .nav.inner { padding-right: 22px; border-radius: 0 20px 20px 0; }
+}
+
 /* ---------- research direction pages (linked from the carousel) ---------- */
 .crumbs { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
 .crumbs a { color: var(--warm); }
