@@ -304,6 +304,18 @@ html.nav-tab .nav a { padding: 14px 0 13px; }
   html.nav-tab .nav.inner { padding-right: 22px; border-radius: 0 20px 20px 0; }
 }
 
+/* ---------- the lab name: "Robotic intelligence Lab", the i dotted with the logo's copper balloon ----------
+   A dotless i (ı) followed by .ri-dot, which takes no width and sits exactly where the i's dot would be.
+   Measured on Source Serif 4 (weight 600): dot centre 0.62em above the baseline and 0.141em from the
+   letter's left edge; the copper dot is drawn 1.35x the font's own dot (0.12em). Sizes are in em, so it
+   scales with the name in the header, on phones and in the footer. */
+.ri-dot { display: inline-block; width: .1728em; height: .1728em; vertical-align: .5336em;
+  margin-left: -.2102em; margin-right: .0374em;   /* both account for the name's -0.015em letter-spacing */
+  background: url("logos/balloon/final/jet-soft/copper-dot.png") center / 100% 100% no-repeat; }
+.ri-word { white-space: nowrap; }   /* never break between the dotless i and its dot */
+.site-footer .lab .ri-dot { margin-left: -.2252em; margin-right: .0524em; }   /* footer name has no letter-spacing */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
 /* ---------- research direction pages (linked from the carousel) ---------- */
 .crumbs { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
 .crumbs a { color: var(--warm); }

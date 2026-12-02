@@ -42,7 +42,7 @@
   var nameEl = document.querySelector(".brand-name");
   var current = null;
   Object.keys(BRANDS).forEach(function (k) {
-    if (nameEl && nameEl.textContent.trim() === BRANDS[k].name) current = k;
+    if (nameEl && (nameEl.getAttribute("data-name") || nameEl.textContent.trim()) === BRANDS[k].name) current = k;
   });
 
   // ?brand= preview: swap the name in the page text, title and description
@@ -142,7 +142,7 @@
     var shortName = s.word === "robin" || s.word === "two-tone" || s.word === "link-i";
     document.querySelectorAll(".brand").forEach(function (b) {
       var name = b.querySelector(".brand-name"), sub = b.querySelector(".brand-sub");
-      if (!name || name.textContent.trim() !== FULL) return;
+      if (!name || (name.getAttribute("data-name") || name.textContent.trim()) !== FULL) return;
       if (NAME[s.word]) name.innerHTML = NAME[s.word];
       if (sub && shortName) sub.innerHTML = '<span class="rb-full">' + FULL + '</span><span class="rb-sep">|</span>' + sub.textContent.trim();
       if (sub && s.word === "nickname") sub.innerHTML = sub.textContent.trim() + '<span class="rb-sep">|</span><span class="rb-full">RobIn</span>';
@@ -157,7 +157,7 @@
         p.innerHTML = p.innerHTML.replace("The " + FULL + " is", "The " + FULL + " (RobIn Lab) is");
       });
       document.querySelectorAll(".site-footer .lab").forEach(function (f) {
-        if (f.textContent.trim() !== FULL) return;
+        if ((f.getAttribute("data-name") || f.textContent.trim()) !== FULL) return;
         f.innerHTML = 'Rob<span style="color:var(--warm)">In</span> Lab';
         f.insertAdjacentHTML("afterend", '<p class="rb-foot-full">' + FULL + '</p>');
       });

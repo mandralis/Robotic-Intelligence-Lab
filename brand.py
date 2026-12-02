@@ -24,7 +24,8 @@ def load_brands():
 
 def current_brand(brands):
     html = open(os.path.join(HERE, "index.html"), encoding="utf-8").read()
-    name = re.search(r'class="brand-name">([^<]+)<', html).group(1).strip()
+    m = re.search(r'class="brand-name" data-name="([^"]+)"', html) or re.search(r'class="brand-name">([^<]+)<', html)
+    name = m.group(1).strip()
     for key, b in brands.items():
         if b["name"] == name:
             return key
