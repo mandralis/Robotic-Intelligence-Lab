@@ -4,7 +4,8 @@ Two versions of the same mark, with identical file names in each folder:
 
 * `deep-ink/` — the ribbon letters with tapered, cut ends
 * `deep-ink-soft/` — the same letters rounded everywhere: no points or corners, slightly plumper
-* `jet-soft-b/` — as `jet-soft/`, with a left stem that rises and stops in a rounded tip under the R's curve, so the R can't read as a lambda. Used by the site.
+* `jet-soft-k/` — as `jet-soft/`, with the R's top-left tip rounding over into a small knob, a subtle hint of the R's upright stroke. Used by the site.
+* `jet-soft-b/` — as `jet-soft/`, with a left stem that rises and stops in a rounded tip under the R's curve (an alternative).
 * `jet-soft-r/` — as `jet-soft/`, with the R completed by a slimmer full-height left stem (an alternative).
 * `jet-soft/` — the rounded letters in near-jet-black (the light version is the same as in `deep-ink-soft/`).
 
